@@ -1,0 +1,71 @@
+This is for express mainly even though it has sequelize
+
+// To initialize sequelize
+npx sequelize-cli init
+
+
+
+// to start off npm i these packages
+npm i express sequelize rowdy-logger pg mysql2
+
+// use these packages if only using express and not using an sql database
+npm i express rowdy-logger
+
+
+
+
+// this is the setup for the express app to use the api
+const express = require('express')
+const app = express()
+
+const PORT = process.env.PORT || 3010
+
+const rowdy = require('rowdy-logger')
+const routesReport = rowdy.begin(app)
+
+app.use(express.json())
+
+
+
+// this is the syntax to make a api url
+app.get('/', function(req,res){
+    res.send("Hello World")
+})
+
+
+
+// this is how you add parameters to the api url
+app.get('/test/:testing', async (req, res) => {
+    console.log(req.params.testing)
+    const param = req.params.testing
+
+    res.json({
+        "parameter" : param,
+        "win" : "You won!"
+    })
+})
+
+
+
+// At the bottom of the application, use this to call the application
+app.listen(PORT, () => {
+    console.log(`Listening on port ${PORT}`)
+    routesReport.print()
+})
+
+
+// make sure the rest client extension is installed and create an api.rest file
+// call the api by using this syntax, seperate differnt api calls with ###
+GET http://localhost:3010
+Content-Type: application/json
+
+
+// getting the api using parameters, this example the word random is a parameter
+GET http://localhost:3010/test/random
+Content-Type: application/json
+
+--> returns
+{
+  "parameter": "random",
+  "win": "You won!"
+}
